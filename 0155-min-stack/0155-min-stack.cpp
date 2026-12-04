@@ -1,57 +1,46 @@
 class MinStack {
 public:
-stack<long long >st;
-long long mini=INT_MAX;
-long long prev_min;
+stack<long long>st;
+long long Min=INT_MAX;
+
 
     MinStack() {
         
     }
     
-    void push(long long  value) {
+    void push(long long value) {
         if(st.empty()){
-            mini=value;
-            prev_min=value;
-            st.push(value);
+           st.push(value);
+           Min=value;
         }
-
-        else if(!st.empty() && mini>value){
-            st.push(2*value-mini);
-            mini=value;
+        else if(Min>value){
+            st.push(2*value-Min);
+            Min=value;
         }
         else{
             st.push(value);
         }
-        
     }
     
     void pop() {
-    //    if(st.empty()){
-    //     return -1;
-    //    }
-       
-       if(st.top() < mini){
-          mini=2*mini-st.top();
-       }
-       st.pop();
+        if(st.empty()) return;
+        if(st.top()<Min){
+            Min=2*Min-st.top();
+        }
+            st.pop();
     }
     
     int top() {
-        if(st.empty()){
-            return -1;
+        if(st.empty()) return -1;
+        if(st.top()<Min){
+            return Min;
         }
-         else if(!st.empty() && st.top() < mini){
-             return mini;  
-        }
-        else{
-            return st.top();
-        }
+        return st.top();
     }
     
     int getMin() {
-        // if(st.empty()) return -1;  
-        return mini;
-          }
+        return Min;
+    }
 };
 
 /**
