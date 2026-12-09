@@ -1,37 +1,19 @@
 class StockSpanner {
 public:
-    stack<int> st;
-    int day = 0;
-    vector<int> prices;
-
+stack<pair<int,int>>st;
+int i=-1;
+    StockSpanner() {
+        i=-1;
+    }
+    
     int next(int price) {
-        prices.push_back(price);
-        int pge = 0;
-
-        while (!st.empty() && prices[day] >= prices[st.top()]) {
-            st.pop();
+        i++;
+        while(!st.empty() && st.top().first<=price){
+           st.pop();
         }
-
-        int css=day-(st.empty() ? -1 : st.top());
-        st.push(day);
-        day++;
-        return css;
-
-        // if (st.empty()) {
-        //     st.push(day);
-        //     pge = -1;
-        //     int current_stock_span = day - pge;
-        //     day++;
-        //     return current_stock_span;
-        // }
-
-        // else  {
-        //     pge = st.top();
-        //     int current_stock_span = day;
-        //     st.push(day);
-        //     day++;
-        //     return current_stock_span - pge;
-        // }
+       int ans=i-(st.empty() ? -1:st.top().second);
+       st.push({price,i});
+       return ans;
     }
 };
 
