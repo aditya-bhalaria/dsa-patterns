@@ -1,36 +1,42 @@
 class Solution {
 public:
     string removeKdigits(string num, int k) {
-        int range=k;
-      if(num.length()==k) return "0";
 
-      stack<char>st;
-      string ans;
+       if(num.length()==k) return "0";
 
-      for(int i=0 ; i<num.length() ; i++){
-        while(!st.empty() && st.top()>num[i] && range > 0){
+       stack<char>st;
+       int count=k;
+
+       for(int i=0 ; i<num.length() ; i++){
+
+           while(!st.empty() && st.top()>num[i] && count>0){
             st.pop();
-            range--;
-        }
+            count--;
+           }
+           st.push(num[i]);
+       }
 
-        st.push(num[i]);
-
+       while(!st.empty() && count!=0){
+        st.pop();
+        count--;
+       }
+      vector<char>store;
+      while(!st.empty()){
+        store.push_back(st.top());
+        st.pop();
       }
-        while(!st.empty() && range>0){
-            st.pop();
-            range--;
-        }
-        if(st.empty()) return "0";
 
-        while(!st.empty()){
-            ans+=st.top();st.pop();
-        }
-        while(!ans.empty() && ans.back()=='0'){
-            ans.pop_back();
-        }
-        if(ans.length()==0) return "0";
-        reverse(ans.begin(),ans.end());
+      while(!store.empty() && store.back()=='0'){
+        store.pop_back();
+      }
 
-        return ans;
+       if(store.size()==0) return "0";
+
+       string ans;
+       while(store.size()!=0){
+        ans+=store.back();
+        store.pop_back();
+       }
+       return ans;
     }
 };
